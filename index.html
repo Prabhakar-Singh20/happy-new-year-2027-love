@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="blush">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027, My Love</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="paper-grain">
+  <!-- Ambient Floating Petals, Stars & Celebration Fireworks -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sealed Wax-Envelope Welcome Gate -->
+  <div id="welcome-gate" role="dialog" aria-modal="true" aria-label="Open your New Year 2027 surprise">
+    <p class="gate-eyebrow">December 31, 2026 &middot; A Little Surprise</p>
+    <h1 class="gate-title font-script foil-text">For <span data-bind="herName">My Love</span></h1>
+
+    <div class="envelope-wrap">
+      <div id="gate-envelope" class="envelope" role="button" tabindex="0" aria-label="Tap the wax seal to open">
+        <div class="env-peek">
+          <p class="font-script foil-text" style="font-size: 1.7rem; margin: 0;">Happy New Year</p>
+          <p class="font-serif" style="letter-spacing: 0.22em; margin: 4px 0 0; color: var(--gold-deep);">2027</p>
+        </div>
+        <div class="env-left"></div>
+        <div class="env-right"></div>
+        <div class="env-bottom"></div>
+        <div class="env-flap"></div>
+        <div class="wax-seal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="margin-bottom: 2px;">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span class="font-serif" style="font-size: 11px; letter-spacing: 0.14em; font-weight: 600;">2027</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="gate-hint">Tap the seal to open your music, photos, shayaris &amp; New Year wishes</p>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+      <button type="button" id="open-gate-btn" class="btn-foil">Open with Music &rarr;</button>
+      <button type="button" id="open-gate-silent-btn" class="btn-soft">Open Silently</button>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">
+        <span class="nav-brand-dot" aria-hidden="true"></span>
+        <span class="font-script" style="font-size: 1.35rem;">Our 2027</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#music">Music</a>
+        <a href="#photos">Photos</a>
+        <a href="#shayaris">Shayaris</a>
+        <a href="#love-jar">Love Jar</a>
+        <a href="#promises">Promises</a>
+        <a href="#letter">Letter</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="theme-dots" role="group" aria-label="Switch theme">
+          <button type="button" class="theme-dot active" data-set-theme="blush" title="Blush Ivory" aria-label="Blush Ivory theme" style="background: linear-gradient(135deg,#f8d8dc,#c2955d);"></button>
+          <button type="button" class="theme-dot" data-set-theme="midnight" title="Midnight Gold" aria-label="Midnight Gold theme" style="background: linear-gradient(135deg,#1d2948,#e4bf7c);"></button>
+          <button type="button" class="theme-dot" data-set-theme="lavender" title="Soft Lavender" aria-label="Soft Lavender theme" style="background: linear-gradient(135deg,#d9c2ea,#b78d6a);"></button>
+        </div>
+        <button type="button" id="fireworks-nav-btn" class="icon-btn" title="Launch fireworks" aria-label="Launch fireworks">✦</button>
+        <button type="button" id="open-editor-btn" class="btn-soft" style="padding: 7px 14px;">Personalize</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero + Live Countdown to 2027 -->
+    <section class="hero reveal">
+      <div class="hero-frame paper-grain">
+        <!-- Delicate corner botanical SVGs -->
+        <svg class="hero-corner hc-tl" viewBox="0 0 130 130" fill="none" aria-hidden="true">
+          <path d="M8 100 C16 62, 30 30, 68 16 C82 11, 96 10, 110 12" stroke="var(--gold)" stroke-width="1.2" opacity="0.6"/>
+          <ellipse cx="42" cy="28" rx="13" ry="5.5" transform="rotate(-38 42 28)" fill="var(--rose)" opacity="0.32"/>
+          <ellipse cx="64" cy="18" rx="12" ry="5" transform="rotate(-14 64 18)" fill="var(--gold-light)" opacity="0.55"/>
+          <circle cx="30" cy="32" r="12" fill="var(--rose)" opacity="0.35"/>
+          <circle cx="30" cy="32" r="5" fill="var(--rose)" opacity="0.65"/>
+          <circle cx="88" cy="14" r="2.2" fill="var(--gold)" opacity="0.8"/>
+          <path d="M80 34 L81.8 39 L87 40.8 L81.8 42.6 L80 47.6 L78.2 42.6 L73 40.8 L78.2 39 Z" fill="var(--gold)" opacity="0.72"/>
+        </svg>
+        <svg class="hero-corner hc-tr" viewBox="0 0 130 130" fill="none" aria-hidden="true">
+          <path d="M8 100 C16 62, 30 30, 68 16 C82 11, 96 10, 110 12" stroke="var(--gold)" stroke-width="1.2" opacity="0.6"/>
+          <ellipse cx="42" cy="28" rx="13" ry="5.5" transform="rotate(-38 42 28)" fill="var(--rose)" opacity="0.32"/>
+          <circle cx="30" cy="32" r="12" fill="var(--rose)" opacity="0.35"/>
+          <circle cx="30" cy="32" r="5" fill="var(--rose)" opacity="0.65"/>
+          <path d="M80 34 L81.8 39 L87 40.8 L81.8 42.6 L80 47.6 L78.2 42.6 L73 40.8 L78.2 39 Z" fill="var(--gold)" opacity="0.72"/>
+        </svg>
+        <svg class="hero-corner hc-bl" viewBox="0 0 130 130" fill="none" aria-hidden="true">
+          <path d="M8 100 C16 62, 30 30, 68 16" stroke="var(--gold)" stroke-width="1.1" opacity="0.5"/>
+          <circle cx="28" cy="32" r="10" fill="var(--rose)" opacity="0.3"/>
+          <circle cx="28" cy="32" r="4" fill="var(--rose)" opacity="0.6"/>
+        </svg>
+        <svg class="hero-corner hc-br" viewBox="0 0 130 130" fill="none" aria-hidden="true">
+          <path d="M8 100 C16 62, 30 30, 68 16" stroke="var(--gold)" stroke-width="1.1" opacity="0.5"/>
+          <circle cx="28" cy="32" r="10" fill="var(--rose)" opacity="0.3"/>
+          <circle cx="28" cy="32" r="4" fill="var(--rose)" opacity="0.6"/>
+        </svg>
+
+        <p class="hero-for">For <span data-bind="herName">My Love</span></p>
+        <h1 class="hero-title font-script foil-text">Happy New Year</h1>
+        <p class="hero-year font-serif">2027</p>
+        <div class="divider-ornament"></div>
+        <p class="hero-lead" id="hero-subtitle">
+          Every second of 2026 was brighter because of you. Step softly into our next chapter — with music, memories, dil ki shayari, and a thousand promises waiting just for you.
+        </p>
+
+        <!-- Live Countdown -->
+        <p id="countdown-label" class="font-ui" style="font-size: 11.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-deep); margin: 0;">Counting down to our 2027</p>
+        <div class="countdown-grid" id="countdown-grid" aria-live="polite">
+          <div class="count-box"><div class="count-num" id="cd-days">00</div><div class="count-label">Days</div></div>
+          <div class="count-box"><div class="count-num" id="cd-hours">00</div><div class="count-label">Hours</div></div>
+          <div class="count-box"><div class="count-num" id="cd-mins">00</div><div class="count-label">Minutes</div></div>
+          <div class="count-box"><div class="count-num" id="cd-secs">00</div><div class="count-label">Seconds</div></div>
+        </div>
+
+        <div class="hero-btns">
+          <a href="#shayaris" class="btn-foil" style="text-decoration: none;">Read Shayaris</a>
+          <a href="#photos" class="btn-soft" style="text-decoration: none;">View Our Photos</a>
+          <button type="button" id="hero-fireworks-btn" class="btn-soft">Celebrate with Sparks</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Music Player Section -->
+    <section id="music" class="section reveal">
+      <div class="section-header">
+        <span class="eyebrow">Our Soundtrack</span>
+        <h2 class="section-title font-script foil-text">Melodies for You</h2>
+        <p class="section-sub">Press play for a dreamy built-in romantic melody — or upload your favorite song straight from your device.</p>
+      </div>
+
+      <div class="glass-card music-shell">
+        <div class="vinyl-stage">
+          <div id="vinyl-disc" class="vinyl-disc">
+            <div class="vinyl-label">
+              <span class="font-script" style="font-size: 15px; line-height: 1;">2027</span>
+              <span style="font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px;">For You</span>
+              <span class="vinyl-hole"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="music-info">
+          <div class="now-playing-row">
+            <div>
+              <h3 class="track-title font-serif" id="now-track-title">Midnight Waltz</h3>
+              <p class="track-mood" id="now-track-mood">Soft romantic piano &amp; celesta</p>
+            </div>
+            <div id="eq-bars" class="eq-bars" aria-hidden="true">
+              <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+            </div>
+          </div>
+
+          <div class="player-controls">
+            <button type="button" id="prev-track-btn" class="icon-btn" aria-label="Previous song" title="Previous song">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+            </button>
+            <button type="button" id="play-main-btn" class="play-main-btn" aria-label="Play or pause music">
+              <svg id="play-icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button type="button" id="next-track-btn" class="icon-btn" aria-label="Next song" title="Next song">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+            </button>
+
+            <label class="vol-wrap">
+              <span>Vol</span>
+              <input id="volume-slider" type="range" min="0" max="1" step="0.02" value="0.65" aria-label="Music volume" />
+            </label>
+          </div>
+
+          <div class="playlist" id="playlist-grid"></div>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+            <label for="audio-upload" class="btn-soft">
+              <span>+ Upload Your Own Song (.mp3 / .wav)</span>
+            </label>
+            <input id="audio-upload" type="file" accept="audio/*" class="sr-only-input" />
+            <span id="custom-audio-hint" class="font-ui" style="font-size: 11.5px; color: var(--ink-soft);">Plays right inside the page — nothing leaves your device.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clickable Polaroid Photo Gallery -->
+    <section id="photos" class="section reveal">
+      <div class="section-header">
+        <span class="eyebrow">Our Scrapbook</span>
+        <h2 class="section-title font-script foil-text">Captured Moments</h2>
+        <p class="section-sub">Click any Polaroid to view it full-screen with its note — or add your own real photos together.</p>
+      </div>
+
+      <div class="gallery-toolbar">
+        <label for="photo-upload" class="btn-foil" style="cursor: pointer;">+ Add Our Photos</label>
+        <input id="photo-upload" type="file" accept="image/*" multiple class="sr-only-input" />
+        <button type="button" id="shuffle-tilt-btn" class="btn-soft">Rearrange Scrapbook</button>
+      </div>
+
+      <div id="polaroid-grid" class="polaroid-grid"></div>
+    </section>
+
+    <!-- Romantic Shayaris Section -->
+    <section id="shayaris" class="section reveal">
+      <div class="section-header">
+        <span class="eyebrow">Dil Ki Baat</span>
+        <h2 class="section-title font-script foil-text">Romantic Shayaris</h2>
+        <p class="section-sub">Tap any card to reveal its English meaning, heart your favorites, copy them, or write your own.</p>
+      </div>
+
+      <!-- Featured Spotlight Shayari -->
+      <div class="glass-card shayari-spotlight">
+        <div class="shayari-quote-mark" aria-hidden="true">&ldquo;</div>
+        <p id="spotlight-lines" class="shayari-main-text font-serif"></p>
+        <p id="spotlight-meaning" class="shayari-meaning"></p>
+        <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+          <button type="button" id="next-spotlight-btn" class="btn-foil">Next Shayari &rarr;</button>
+          <button type="button" id="copy-spotlight-btn" class="btn-soft">Copy Shayari</button>
+          <button type="button" id="toggle-add-shayari-btn" class="btn-soft">+ Write Your Own</button>
+        </div>
+
+        <div id="add-shayari-box" class="inline-add-box" style="text-align: left; max-width: 540px; margin-left: auto; margin-right: auto;">
+          <div class="form-field">
+            <label for="new-shayari-lines">Your shayari lines</label>
+            <textarea id="new-shayari-lines" rows="3" placeholder="Har saal badal jaata hai, par mera pyar wahi rehta hai..."></textarea>
+          </div>
+          <div class="form-field">
+            <label for="new-shayari-meaning">English meaning / note (optional)</label>
+            <input id="new-shayari-meaning" type="text" placeholder="Every year changes, yet my love stays just the same..." />
+          </div>
+          <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <select id="new-shayari-cat" aria-label="Shayari category" style="border-radius: 999px; border: 1px solid var(--border); padding: 8px 14px; background: var(--bg-page); color: var(--ink); font-size: 12px;">
+              <option value="newyear">New Year</option>
+              <option value="pyar">Pyar</option>
+              <option value="yaadein">Yaadein</option>
+            </select>
+            <button type="button" id="save-shayari-btn" class="btn-foil" style="padding: 9px 18px;">Add Shayari</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-row" id="shayari-filters" role="group" aria-label="Filter shayaris">
+        <button type="button" class="btn-soft active" data-filter="all">All</button>
+        <button type="button" class="btn-soft" data-filter="newyear">New Year</button>
+        <button type="button" class="btn-soft" data-filter="pyar">Pyar</button>
+        <button type="button" class="btn-soft" data-filter="yaadein">Yaadein</button>
+        <button type="button" class="btn-soft" data-filter="liked">Favorites ♥</button>
+      </div>
+
+      <div id="shayari-grid" class="shayari-grid"></div>
+    </section>
+
+    <!-- Interactive Love Jar -->
+    <section id="love-jar" class="section reveal">
+      <div class="section-header">
+        <span class="eyebrow">Little Reminders</span>
+        <h2 class="section-title font-script foil-text">Open the Love Jar</h2>
+        <p class="section-sub">Whenever you need a smile in 2027, tap the jar to pull out a glowing note written just for you.</p>
+      </div>
+
+      <div class="glass-card jar-layout">
+        <button type="button" id="jar-btn" class="jar-btn" aria-label="Tap the love jar to pull out a note">
+          <svg width="210" height="240" viewBox="0 0 210 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Soft glow behind jar -->
+            <circle cx="105" cy="138" r="82" fill="var(--gold-light)" opacity="0.22"/>
+            <!-- Cork / gold lid -->
+            <rect x="66" y="24" width="78" height="22" rx="8" fill="var(--gold)"/>
+            <rect x="60" y="42" width="90" height="14" rx="7" fill="var(--gold-deep)" opacity="0.88"/>
+            <!-- Glass rim & body -->
+            <path d="M58 56 C58 56, 38 72, 36 100 L34 196 C34 212, 48 222, 68 222 L142 222 C162 222, 176 212, 176 196 L174 100 C172 72, 152 56, 152 56 Z" fill="rgba(255,255,255,0.28)" stroke="var(--gold)" stroke-width="2.5"/>
+            <!-- Glass sheen -->
+            <path d="M54 96 L52 184" stroke="rgba(255,255,255,0.68)" stroke-width="5" stroke-linecap="round"/>
+            <!-- Folded glowing notes inside -->
+            <rect x="54" y="168" width="42" height="24" rx="5" transform="rotate(-10 54 168)" fill="var(--gold-light)" stroke="var(--gold)" stroke-width="1"/>
+            <rect x="104" y="176" width="46" height="24" rx="5" transform="rotate(8 104 176)" fill="var(--rose)" opacity="0.58"/>
+            <rect x="78" y="146" width="48" height="24" rx="5" transform="rotate(5 78 146)" fill="#fff6eb" stroke="var(--gold-light)" stroke-width="1"/>
+            <rect x="56" y="132" width="38" height="22" rx="5" transform="rotate(14 56 132)" fill="var(--rose)" opacity="0.48"/>
+            <rect x="114" y="138" width="40" height="22" rx="5" transform="rotate(-12 114 138)" fill="var(--gold-light)" opacity="0.88"/>
+            <!-- Tiny sparkles -->
+            <path d="M88 102 L90 109 L97 111 L90 113 L88 120 L86 113 L79 111 L86 109 Z" fill="var(--gold)"/>
+            <path d="M132 90 L133.5 95 L138.5 96.5 L133.5 98 L132 103 L130.5 98 L125.5 96.5 L130.5 95 Z" fill="var(--rose)"/>
+            <!-- Ribbon tie & heart tag -->
+            <path d="M62 60 Q105 70 148 60" stroke="var(--rose)" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="105" cy="78" r="10" fill="var(--rose)"/>
+            <path d="M105 83 L100 78 C98.5 76.5 99.5 73.8 101.8 73.8 C103.2 73.8 104.3 74.6 105 75.5 C105.7 74.6 106.8 73.8 108.2 73.8 C110.5 73.8 111.5 76.5 110 78 Z" fill="#fff"/>
+          </svg>
+        </button>
+
+        <div class="jar-note-display">
+          <p class="jar-note-count" id="jar-note-count">Note 1 of 12 &middot; Reasons I Love You</p>
+          <p class="jar-note-text" id="jar-note-text">&ldquo;Tap the jar to pull out your first little reminder.&rdquo;</p>
+          <button type="button" id="pull-note-btn" class="btn-foil">Pull a Note ✨</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2027 Promises & Bucket List -->
+    <section id="promises" class="section reveal">
+      <div class="section-header">
+        <span class="eyebrow">Our Next Chapter</span>
+        <h2 class="section-title font-script foil-text">2027 Promises</h2>
+        <p class="section-sub">Click each promise to seal it with a golden heart. <span id="promises-progress">0 of 6 sealed</span></p>
+      </div>
+
+      <div id="promises-grid" class="promises-grid"></div>
+
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 26px;">
+        <input id="new-promise-input" type="text" placeholder="Add a new 2027 wish or promise..." style="border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); padding: 10px 18px; width: min(90vw, 340px); font-size: 13px; outline: none;" />
+        <button type="button" id="add-promise-btn" class="btn-soft">+ Add Promise</button>
+      </div>
+    </section>
+
+    <!-- Secret Unfolding Love Letter -->
+    <section id="letter" class="section reveal">
+      <div class="section-header">
+        <span class="eyebrow">Just Between Us</span>
+        <h2 class="section-title font-script foil-text">A Letter for You</h2>
+        <p class="section-sub">Break the seal whenever you are ready to read my New Year note.</p>
+      </div>
+
+      <div class="glass-card letter-shell paper-grain">
+        <div id="letter-sealed-box" class="letter-sealed-box">
+          <div style="font-size: 2.2rem; color: var(--rose); margin-bottom: 10px;" aria-hidden="true">❦</div>
+          <p class="font-serif" style="font-style: italic; color: var(--ink-soft); margin: 0 0 20px;">
+            Sealed with love for <span data-bind="herName">My Love</span> &middot; New Year&rsquo;s Eve 2026
+          </p>
+          <button type="button" id="open-letter-btn" class="btn-foil">Break Seal &amp; Read Letter</button>
+        </div>
+
+        <div id="letter-open-content" class="letter-open-content">
+          <h3 class="font-script foil-text" style="font-size: 2.1rem; margin: 0;">My Dearest <span data-bind="herName">Love</span>,</h3>
+          <div class="divider-ornament" style="margin: 14px 0;"></div>
+          <p id="letter-body-text" class="letter-body font-serif"></p>
+          <div style="text-align: right; margin-top: 22px;">
+            <p style="font-style: italic; color: var(--ink-soft); margin: 0;">Forever &amp; always yours,</p>
+            <p class="font-script" style="font-size: 2rem; margin: 4px 0 0; color: var(--ink);" data-bind="myName">Your Name</p>
+          </div>
+          <div class="text-center" style="margin-top: 22px;">
+            <button type="button" id="fold-letter-btn" class="btn-soft">Fold Letter Back</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Playful Finale -->
+    <section class="section reveal">
+      <div class="glass-card finale-card paper-grain">
+        <span class="eyebrow">One Last Question</span>
+        <h2 class="font-script foil-text" style="font-size: clamp(2.1rem, 5vw, 3.2rem); margin: 6px 0 12px;">
+          Will you step into 2027 holding my hand?
+        </h2>
+        <p class="section-sub">Hint: there is only one right answer tonight.</p>
+
+        <div class="finale-btns">
+          <button type="button" id="yes-finale-btn" class="btn-foil">Yes, always! ♥</button>
+          <button type="button" id="shy-finale-btn" class="btn-soft">Hmm, let me think...</button>
+        </div>
+
+        <div id="finale-answer" class="finale-answer">
+          <h3 class="font-script foil-text" style="font-size: 2rem; margin: 0 0 8px;">Happy New Year 2027, <span data-bind="herName">My Love</span>!</h3>
+          <p style="margin: 0; font-style: italic; color: var(--ink); line-height: 1.7;">
+            You just made my whole year brighter before it even began. Here is to us — every laugh, every hug, every midnight wish, forever.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Discreet Floating Mini Music Dock -->
+  <div class="mini-music-dock" aria-label="Mini music player">
+    <button type="button" id="dock-play-btn" class="dock-play" aria-label="Play or pause music">
+      <svg id="dock-play-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <div class="dock-meta">
+      <div class="dock-title" id="dock-track-title">Midnight Waltz</div>
+      <div class="dock-sub" id="dock-status">Tap play for music</div>
+    </div>
+    <button type="button" id="dock-next-btn" class="icon-btn" style="width: 30px; height: 30px;" aria-label="Next song">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+    </button>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="lightbox-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <div class="lightbox-box">
+      <div class="lightbox-img-wrap">
+        <img id="lb-img" src="" alt="" />
+      </div>
+      <div class="lightbox-caption-bar">
+        <div>
+          <p id="lb-caption" class="font-script" style="font-size: 1.55rem; margin: 0; line-height: 1.2;"></p>
+          <p id="lb-note" class="font-ui" style="font-size: 12px; color: var(--ink-soft); margin: 4px 0 0;"></p>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+          <button type="button" id="lb-like-btn" class="btn-soft">♥ <span id="lb-likes">0</span></button>
+          <label for="replace-photo-input" class="btn-soft" style="cursor: pointer;">Replace Photo</label>
+          <input id="replace-photo-input" type="file" accept="image/*" class="sr-only-input" />
+          <button type="button" id="lb-prev-btn" class="icon-btn" aria-label="Previous photo">&larr;</button>
+          <button type="button" id="lb-next-btn" class="icon-btn" aria-label="Next photo">&rarr;</button>
+          <button type="button" id="lb-close-btn" class="icon-btn" aria-label="Close photo">&times;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Personalize Modal Drawer -->
+  <div id="editor-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Personalize website">
+    <div class="drawer-box">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+        <div>
+          <h2 class="font-script foil-text" style="font-size: 1.85rem; margin: 0;">Personalize for Her</h2>
+          <p class="font-ui" style="font-size: 12px; color: var(--ink-soft); margin: 2px 0 0;">Saved automatically on this browser.</p>
+        </div>
+        <button type="button" id="close-editor-btn" class="icon-btn" aria-label="Close editor">&times;</button>
+      </div>
+
+      <div class="form-field">
+        <label for="ed-her-name">Her name / nickname</label>
+        <input id="ed-her-name" type="text" placeholder="e.g., Ananya, My Love, Jaan" />
+      </div>
+      <div class="form-field">
+        <label for="ed-my-name">Your name</label>
+        <input id="ed-my-name" type="text" placeholder="Your name" />
+      </div>
+      <div class="form-field">
+        <label for="ed-hero-lead">Hero welcome line</label>
+        <textarea id="ed-hero-lead" rows="2"></textarea>
+      </div>
+      <div class="form-field">
+        <label for="ed-letter">Love letter inside</label>
+        <textarea id="ed-letter" rows="6"></textarea>
+      </div>
+
+      <div style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin-top: 10px;">
+        <button type="button" id="reset-all-btn" class="btn-soft">Reset Defaults</button>
+        <button type="button" id="save-editor-btn" class="btn-foil">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
